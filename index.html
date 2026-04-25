@@ -700,6 +700,8 @@
             justify-content: center;
             border-radius: 50%;
             background: rgba(0,0,0,0.05);
+            z-index: 100;
+            user-select: none;
         }
 
         .close-btn:hover{
@@ -1761,6 +1763,30 @@
         document.getElementById('skillsBtn').onclick=()=>{openModal('skillsModal');renderSkills();};
         document.getElementById('trainTarget').onclick=clickTrainTarget;
 
+        // 为所有关闭按钮添加事件监听器
+        function initCloseButtons() {
+            const closeButtons = document.querySelectorAll('.close-btn');
+            closeButtons.forEach(btn => {
+                btn.onclick = function(e) {
+                    e.stopPropagation();
+                    const modal = this.closest('.modal');
+                    if(modal) {
+                        closeModal(modal.id);
+                    }
+                };
+            });
+            
+            // 点击模态框背景也可以关闭
+            const modals = document.querySelectorAll('.modal');
+            modals.forEach(modal => {
+                modal.onclick = function(e) {
+                    if(e.target === this) {
+                        closeModal(this.id);
+                    }
+                };
+            });
+        }
+
         // 点击画布移动狗狗
         canvas.onclick=e=>{
             if(!GS.started)return;
@@ -1769,6 +1795,7 @@
         };
 
         // 启动
+        initCloseButtons();
         drawBreedPreviews();
         loop();
     </script>
